@@ -93,6 +93,45 @@ const products=[
 ['Azar','chat','chat','💬'],
 ['Hello Yo','chat','chat','💬'],
 ['Chamet','chat','chat','💬'],
+['Gomeet Today','chat','chat','💬'],
+['LIV CAM','chat','chat','💬'],
+['Star Lite','chat','chat','💬'],
+['Taj-Star','chat','chat','💬'],
+['Hilla Chat','chat','chat','💬'],
+['Wahda','chat','chat','💬'],
+['Carni Live','chat','chat','💬'],
+['Hamster Live','chat','chat','💬'],
+['Pep Live','chat','chat','💬'],
+['Pawa Live','chat','chat','💬'],
+['XENA LIVE','chat','chat','💬'],
+['POTA LIVE','chat','chat','💬'],
+['AHLAN CHAT','chat','chat','💬'],
+['Falla Chat','chat','chat','💬'],
+['TAKA LIVE','chat','chat','💬'],
+['SOUL CHILL','chat','chat','💬'],
+['SOUL STAR','chat','chat','💬'],
+['YOHO WAKA','chat','chat','💬'],
+['YOYO CHAT','chat','chat','💬'],
+['YOOY CHAT','chat','chat','💬'],
+['HONEY JAR','chat','chat','💬'],
+['TADA CHAT','chat','chat','💬'],
+['4FUN CHAT','chat','chat','💬'],
+['SOMATCH','chat','chat','💬'],
+['PARTY STAR','chat','chat','💬'],
+['TAMI CHAT','chat','chat','💬'],
+['OHLA','chat','chat','💬'],
+['SUPER LIVE','chat','chat','💬'],
+['LAYLA','chat','chat','💬'],
+['UP LIVE','chat','chat','💬'],
+['DITTO LIVE','chat','chat','💬'],
+['TALK TALK','chat','chat','💬'],
+['YAAHLAN CHAT','chat','chat','💬'],
+['POPPO LIVE','chat','chat','💬'],
+['TANGO LIVE','chat','chat','💬'],
+['LAMA CHAT','chat','chat','💬'],
+['OLAMET','chat','chat','💬'],
+['WAHO CHAT','chat','chat','💬'],
+['HAPI عربي','chat','chat','💬'],
 ['Google Play','cards','cards','🎁'],
 ['Apple Gift Card','cards','cards','🎁'],
 ['iTunes Gift Card','cards','cards','🎁'],
@@ -257,17 +296,61 @@ const products=[
 ['LinkedIn Learning','education','education','📚'],
 ['Brilliant','education','education','📚']
 ]
+
+// أسعار الخدمات التي زودنا بها المستخدم. السعر المتغير يحسب تناسبياً من أقل كمية.
+const servicePricing={
+'Gomeet Today':{min:360,max:15000,base:2.992},
+'LIV CAM':{min:360,max:15000,base:2.992},
+'Star Lite':{min:1000000,max:110000000,base:0.886},
+'BIGO LIVE':{min:50,max:10000,base:0.901},
+'Taj-Star':{min:77000,max:20000000000,base:0.960},
+'Hilla Chat':{min:7500,max:420000,base:1.703},
+'Wahda':{min:15000,max:50000000,base:1.520},
+'Carni Live':{min:1500,max:500000,base:1.195},
+'Hamster Live':{min:1000,max:2000000,base:14.803},
+'Pep Live':{min:1000,max:100000,base:0.789},
+'Pawa Live':{min:10000,max:50000000,base:0.175},
+'XENA LIVE':{min:10000,max:40000000,base:1.087},
+'POTA LIVE':{min:50000,max:50000000,base:1.295},
+'AHLAN CHAT':{min:3000,max:1000000,base:1.169},
+'Falla Chat':{min:1200000,max:60000000,base:1.451},
+'TAKA LIVE':{min:10000,max:1000000,base:1.050},
+'SOUL CHILL':{min:1000,max:500000,base:1.783},
+'SOUL STAR':{min:10000,max:10000000,base:1.118},
+'YOHO WAKA':{min:10000,max:5000000,base:1.041},
+'YOYO CHAT':{min:1000,max:1000000,base:0.788},
+'YOOY CHAT':{min:50000,max:10000000,base:0.923},
+'HONEY JAR':{min:100,max:150000,base:0.796},
+'TADA CHAT':{min:1000,max:500000,base:1.259},
+'4FUN CHAT':{min:20000,max:500000000,base:1.321},
+'SOMATCH':{min:10000,max:40000000,base:1.297},
+'PARTY STAR':{min:1000,max:900000,base:1.082},
+'TAMI CHAT':{min:70000,max:100000000,base:1.055},
+'OHLA':{min:5000,max:500000000,base:1.172},
+'SUPER LIVE':{min:150,max:50000,base:1.040},
+'LAYLA':{min:5000,max:3000000,base:1.170},
+'UP LIVE':{min:100,max:500000,base:1.456},
+'DITTO LIVE':{min:5000,max:500000,base:1.383},
+'TALK TALK':{min:25000,max:500000,base:1.114},
+'YAAHLAN CHAT':{min:1000,max:1000000,base:1.824},
+'POPPO LIVE':{min:16000,max:3000000,base:1.690},
+'TANGO LIVE':{min:200,max:5000,base:1.131},
+'LAMA CHAT':{min:5500,max:1000000,base:0.981},
+'OLAMET':{min:10000,max:5000000,base:1.460},
+'WAHO CHAT':{min:100000,max:9000000,base:2.086},
+'HAPI عربي':{min:1000000,max:50000000,base:1.063}
+};
+
 let cart=[];const grid=document.getElementById('productGrid');let active='all';
 const categoryInfo={games:['🎮','الألعاب وشحنها','شحن الألعاب والعملات والعناصر الرقمية للألعاب'],chat:['💬','التطبيقات والدردشة','تطبيقات التواصل والدردشة والبث الاجتماعي'],cards:['🎁','البطاقات الرقمية','بطاقات المتاجر والمنصات الرقمية'],social:['📱','خدمات السوشيال ميديا','خدمات إدارة وتعزيز الحسابات وفق سياسات المنصات'],accounts:['👤','الحسابات والخدمات','خدمات الحسابات والمساعدة والإعداد'],balance:['💳','الأرصدة والعملات','تعبئة أرصدة وخدمات رقمية حسب البلد'],streaming:['📺','البث والترفيه','خدمات المشاهدة والبث والترفيه'],subs:['⭐','الاشتراكات','اشتراكات التطبيقات والخدمات الرقمية'],software:['🧩','البرامج والأدوات','برامج الإنتاجية والحماية والأدوات'],creative:['🎨','التصميم والمونتاج','أدوات التصميم وتحرير الصور والفيديو'],ai:['🤖','الذكاء الاصطناعي','أدوات الذكاء الاصطناعي والإبداع'],education:['📚','التعليم والتعلّم','منصات التعلم واللغات والدراسة']};
 function render(){let q=document.getElementById('search').value.toLowerCase();grid.innerHTML='';products.filter(p=>(active==='all'||p[2]===active)&&p[0].toLowerCase().includes(q)).forEach(p=>{let d=document.createElement('article');d.className='product';d.innerHTML=`<div class="thumb">${p[3]}</div><div class="pbody"><h3>${p[0]}</h3><p>${categoryInfo[p[2]]?.[1]||'خدمة رقمية'} · تفاصيل الباقات عند الطلب</p><div class="pfoot"><span class="price">السعر: غير محدد</span><button class="detailsbtn">التفاصيل</button></div></div>`;d.onclick=()=>openProduct(p);grid.appendChild(d)});if(!grid.children.length)grid.innerHTML='<p>لا توجد نتائج مطابقة.</p>'}
 function show(c){document.getElementById('modalContent').innerHTML=c;document.getElementById('modal').style.display='flex'}function close(){document.getElementById('modal').style.display='none'}
 function openCategory(key){active=key;const info=categoryInfo[key];const view=document.getElementById('pageview');view.innerHTML=`<button class="backbtn" onclick="backHome()">← العودة إلى الأقسام</button><div class="detailtop"><div class="detailicon">${info[0]}</div><div><h2>${info[1]}</h2><p>${info[2]}</p></div></div><div class="detailnote">اختر المنتج لعرض التفاصيل وتحديد الخدمة المطلوبة. الأسعار غير محددة حالياً، وسيتم تأكيد السعر والتوفر قبل اعتماد الطلب.</div><h3>منتجات القسم</h3>`;view.classList.add('show');document.querySelector('.products-head h2').textContent=info[1];document.getElementById('products').scrollIntoView({behavior:'smooth'});render();history.pushState({view:'category',key},'',`#${key}`)}
 function backHome(){document.getElementById('pageview').classList.remove('show');document.querySelector('.products-head h2').textContent='المنتجات والخدمات';active='all';render();history.pushState({},'','#home');document.getElementById('categories').scrollIntoView({behavior:'smooth'})}
-function openProduct(p){const view=document.getElementById('pageview');view.innerHTML=`<button class="backbtn" onclick="openCategory('${p[2]}')">← العودة إلى ${categoryInfo[p[2]][1]}</button><div class="detailtop"><div class="detailicon">${p[3]}</div><div><h2>${p[0]}</h2><p>${categoryInfo[p[2]][1]}</p></div></div><div class="detailnote"><b>تفاصيل المنتج</b><br>الخدمة متاحة للاستفسار. اختر الباقة أو الكمية المطلوبة في تفاصيل الطلب. السعر والتوفر ومدة التسليم يتم تأكيدها قبل الشراء.</div><p><b>السعر:</b> غير محدد حالياً</p><button class="primary" onclick='add(${JSON.stringify(p)});alert("تمت إضافة المنتج إلى السلة")'>أضف إلى السلة</button>`;view.classList.add('show');view.scrollIntoView({behavior:'smooth'});history.pushState({view:'product',name:p[0]},'',`#product-${encodeURIComponent(p[0])}`)}
-function add(p){cart.push(p);document.getElementById('count').textContent=cart.length}
-function openCart(){let rows=cart.map((p,i)=>`<div class="cartrow"><span>${p[0]}</span><button onclick="cart.splice(${i},1);document.getElementById('count').textContent=cart.length;openCart()">حذف</button></div>`).join('');show(`<h2>سلة المشتريات</h2>${rows||'<p>السلة فارغة حالياً.</p>'}<p class="notice">الأسعار غير محددة حالياً. سيتم تأكيد السعر والتوفر قبل اعتماد الطلب.</p><button class="primary" onclick="openOrder()">متابعة الطلب</button> <button onclick="close()">إغلاق</button>`)}
-function openOrder(){show(`<h2>إرسال الطلب والدفع عبر شام كاش</h2><label>الاسم</label><input class="field" id="cust" placeholder="اسم العميل" autocomplete="name"><label>وسيلة التواصل</label><input class="field" id="contactInfo" placeholder="رقم الهاتف أو البريد" autocomplete="tel"><div class="notice"><b>الدفع اليدوي عبر شام كاش</b><br>معرّف التحويل: <b dir="ltr">8d54f07ad24fb800e24ab57337133afd</b><br><button type="button" class="primary" style="margin-top:9px" onclick="copyShamId()">نسخ معرّف شام كاش</button><br>حوّل المبلغ بعد تأكيد السعر مع المتجر، ثم اكتب رقم الحوالة أدناه. لا ترسل كلمة المرور أو رمز التحقق.</div><label>رقم الحوالة (بعد التحويل)</label><input class="field" id="transferRef" placeholder="رقم عملية التحويل - إن توفر"><label>تفاصيل إضافية</label><textarea class="field" id="details" rows="3" placeholder="الباقة أو الكمية أو ملاحظاتك"></textarea><p class="notice">الدفع غير آلي. سيتم التحقق من الحوالة يدوياً قبل اعتماد الطلب. لا تعتبر الطلب مدفوعاً بمجرد إرسال النموذج.</p><button class="primary" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button> <button onclick="close()">إلغاء</button>`)}
-function copyShamId(){const id='8d54f07ad24fb800e24ab57337133afd';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(id).then(()=>alert('تم نسخ معرّف شام كاش')).catch(()=>prompt('انسخ معرّف شام كاش:',id))}else{prompt('انسخ معرّف شام كاش:',id)}}
-function sendWhatsAppOrder(){const name=document.getElementById('cust').value.trim();const contact=document.getElementById('contactInfo').value.trim();const details=document.getElementById('details').value.trim();const transfer=document.getElementById('transferRef').value.trim();if(!name){alert('يرجى كتابة الاسم أولاً');return}if(!cart.length&&!details){alert('أضف منتجاً إلى السلة أو اكتب تفاصيل الطلب');return}const lines=cart.map((p,i)=>`${i+1}- ${p[0]}`).join('\n');const msg=`طلب جديد من متجر AL-KING\nالاسم: ${name}\nالتواصل: ${contact||'لم يحدد'}\nالمنتجات:\n${lines||'لا توجد منتجات محددة'}\nمعرّف شام كاش: 8d54f07ad24fb800e24ab57337133afd\nرقم الحوالة: ${transfer||'لم يحدد'}\nتفاصيل إضافية: ${details||'لا يوجد'}\nيرجى تأكيد السعر والتوفر والتحقق من الحوالة يدوياً.`;window.open('https://wa.me/963996439358?text='+encodeURIComponent(msg),'_blank','noopener')}
+function openProduct(p){const view=document.getElementById('pageview');const pricing=servicePricing[p[0]];let pricingHtml=pricing?`<p><b>السعر الأساسي:</b> ${pricing.base.toFixed(3)} USD لكل ${pricing.min.toLocaleString('en-US')} وحدة</p><p><b>الكمية المسموحة:</b> ${pricing.min.toLocaleString('en-US')} إلى ${pricing.max.toLocaleString('en-US')}</p><label for="serviceQty">الكمية المطلوبة</label><input id="serviceQty" class="field" type="number" min="${pricing.min}" max="${pricing.max}" step="1" value="${pricing.min}"><p id="calculatedPrice"><b>السعر التقديري:</b> ${pricing.base.toFixed(3)} USD</p><small>الحساب بالتناسب حسب سعر أقل كمية المرسل من المورد، ويُراجع السعر والتوفر قبل تأكيد الطلب.</small>`:`<p><b>السعر:</b> غير محدد حالياً</p><div class="detailnote">السعر والتوفر يتم تأكيدهما قبل اعتماد الطلب.</div>`;view.innerHTML=`<button class="backbtn" onclick="openCategory('${p[2]}')">← العودة إلى ${categoryInfo[p[2]][1]}</button><div class="detailtop"><div class="detailicon">${p[3]}</div><div><h2>${p[0]}</h2><p>${categoryInfo[p[2]][1]}</p></div></div><div class="detailnote"><b>تفاصيل المنتج</b><br>أدخل الكمية المطلوبة ضمن المجال المحدد.</div>${pricingHtml}<button class="primary" id="addServiceBtn">أضف إلى السلة</button>`;view.classList.add('show');view.scrollIntoView({behavior:'smooth'});if(pricing){const qty=document.getElementById('serviceQty');const output=document.getElementById('calculatedPrice');const update=()=>{let n=Number(qty.value);if(!Number.isFinite(n)||n<pricing.min||n>pricing.max){output.innerHTML='<b>يرجى إدخال كمية ضمن المجال المحدد.</b>';return}let amount=pricing.base*n/pricing.min;output.innerHTML=`<b>السعر التقديري:</b> ${amount.toFixed(3)} USD`};qty.addEventListener('input',update);document.getElementById('addServiceBtn').onclick=()=>{let n=Number(qty.value);if(!Number.isFinite(n)||n<pricing.min||n>pricing.max){alert('يرجى إدخال كمية ضمن المجال المحدد');return}add(p,n,pricing.base*n/pricing.min);alert('تمت إضافة المنتج إلى السلة')}}else{document.getElementById('addServiceBtn').onclick=()=>{add(p);alert('تمت إضافة المنتج إلى السلة')}}history.pushState({view:'product',name:p[0]},'',`#product-${encodeURIComponent(p[0])}`)}
+function add(p,qty=null,amount=null){cart.push({product:p,qty,amount});document.getElementById('count').textContent=cart.length}
+function openCart(){let rows=cart.map((item,i)=>`<div class="cartrow"><span>${item.product[0]}${item.qty?` — ${item.qty.toLocaleString('en-US')} — ${item.amount.toFixed(3)} USD`:''}</span><button onclick="cart.splice(${i},1);document.getElementById('count').textContent=cart.length;openCart()">حذف</button></div>`).join('');show(`<h2>سلة المشتريات</h2>${rows||'<p>السلة فارغة حالياً.</p>'}<p class="notice">الأسعار غير محددة حالياً. سيتم تأكيد السعر والتوفر قبل اعتماد الطلب.</p><button class="primary" onclick="openOrder()">متابعة الطلب</button> <button onclick="close()">إغلاق</button>`)}
+function openOrder(){show(`<h2>إرسال طلب إلى AL-KING</h2><label>الاسم</label><input class="field" id="cust" placeholder="اسم العميل" autocomplete="name"><label>وسيلة التواصل (اختياري)</label><input class="field" id="contactInfo" placeholder="رقم الهاتف أو البريد" autocomplete="tel"><label>تفاصيل إضافية</label><textarea class="field" id="details" rows="3" placeholder="الباقة أو الكمية أو ملاحظاتك"></textarea><p class="notice">سيتم إرسال تفاصيل طلبك إلى المتجر عبر واتساب. السعر والتوفر يتم تأكيدهما مع إدارة المتجر قبل أي اتفاق. لا تكتب كلمات مرور أو رموز تحقق أو بيانات مالية هنا.</p><button class="primary" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button> <button onclick="close()">إلغاء</button>`)}
+function sendWhatsAppOrder(){const name=document.getElementById('cust').value.trim();const contact=document.getElementById('contactInfo').value.trim();const details=document.getElementById('details').value.trim();if(!name){alert('يرجى كتابة الاسم أولاً');return}if(!cart.length&&!details){alert('أضف منتجاً إلى السلة أو اكتب تفاصيل الطلب');return}const lines=cart.map((item,i)=>`${i+1}- ${item.product[0]}${item.qty?` | الكمية: ${item.qty} | السعر التقديري: ${item.amount.toFixed(3)} USD`:''}`).join('\n');const msg=`طلب استفسار من متجر AL-KING\nالاسم: ${name}\nالتواصل: ${contact||'لم يحدد'}\nالمنتجات:\n${lines||'لا توجد منتجات محددة'}\nتفاصيل إضافية: ${details||'لا يوجد'}\nيرجى مراجعة السعر والتوفر قبل تأكيد الطلب.`;window.open('https://wa.me/963996439358?text='+encodeURIComponent(msg),'_blank','noopener')}
 document.getElementById('search').addEventListener('input',render);document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>openCategory(b.dataset.cat));document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{active=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render();document.getElementById('products').scrollIntoView({behavior:'smooth'})});document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});window.addEventListener('popstate',()=>{document.getElementById('pageview').classList.remove('show');active='all';render()});render();
 </script></body></html>
